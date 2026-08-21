@@ -34,5 +34,8 @@ module.exports = function (module, chunks, cacheGroup) {
 };
 
 function hashFilename(name) {
-  return crypto.createHash('md4').update(name).digest('hex').slice(0, 8);
+  // md4 was dropped from OpenSSL 3's default provider (Node 17+); sha256
+  // works everywhere and the specific algorithm doesn't matter here, it's
+  // only used to shorten overly long generated filenames.
+  return crypto.createHash('sha256').update(name).digest('hex').slice(0, 8);
 }

@@ -48,7 +48,13 @@ module.exports = function () {
     }
   });
 
-  fs.readdirSync(config.get('theme.src.customers')).forEach((file) => {
+  // A theme on Shopify's new customer accounts has no templates/customers folder.
+  const customersDir = config.get('theme.src.customers');
+  if (!fs.existsSync(customersDir)) {
+    return entrypoints;
+  }
+
+  fs.readdirSync(customersDir).forEach((file) => {
     const name = `${path.parse(file).name}`;
     const jsFile = path.join(
       config.get('theme.src.scripts'),
